@@ -3,347 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Аудио-реклама</title>
+<title>Ценники</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
 <style>
-:root{--bg:#f6f6f4;--card:#fff;--tx:#1b1b1b;--mut:#777;--ac:#2563eb;--bd:#ddd;--dg:#c0392b;--ok:#16a34a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--card:#222;--tx:#eee;--mut:#999;--ac:#5b8dff;--bd:#3a3a3a;--dg:#ff6b5b;--ok:#4ade80;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#151515;--card:#222;--tx:#eee;--mut:#999;--ac:#5b8dff;--bd:#3a3a3a;--dg:#ff6b5b;--ok:#4ade80;color-scheme:dark}
+:root{--bg:#f6f6f4;--card:#fff;--tx:#1b1b1b;--mut:#777;--ac:#2563eb;--bd:#ddd;--dg:#c0392b;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151515;--card:#222;--tx:#eee;--mut:#999;--ac:#5b8dff;--bd:#3a3a3a;--dg:#ff6b5b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151515;--card:#222;--tx:#eee;--mut:#999;--ac:#5b8dff;--bd:#3a3a3a;--dg:#ff6b5b;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px}
-h1{font-size:20px;margin:0 0 12px}
-.now{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;margin-bottom:16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:700px){.cols{grid-template-columns:1fr}}
-.col{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
-.col h2{font-size:17px;margin:0 0 4px}
-.hint{color:var(--mut);font-size:13px;margin:0 0 10px}
-.drop{border:2px dashed var(--bd);border-radius:10px;padding:16px;text-align:center;color:var(--mut);cursor:pointer;margin-bottom:10px}
-.drop.over{border-color:var(--ac);color:var(--ac)}
-ul{list-style:none;margin:0;padding:0;max-height:60vh;overflow-y:auto}
-li{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bd)}
-li .nm{flex:1;overflow-wrap:anywhere}
-li input.nm{min-width:0;font:inherit;color:var(--tx);background:transparent;border:1px solid transparent;border-radius:6px;padding:4px 6px}
-li input.nm:hover{border-color:var(--bd)}
-.auto{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:10px}
-.auto label{display:block;margin-bottom:6px}
-.auto input[type=range]{width:100%;accent-color:var(--ac)}
-.arow{display:flex;gap:10px;align-items:center;margin-top:8px}
-.arow .hint{margin:0}
-li input.nm:focus{border-color:var(--ac);outline:none;background:var(--bg)}
-li.on .nm{color:var(--ok);font-weight:600}
-button{font:inherit;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:8px;padding:6px 10px;cursor:pointer}
-button.main{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600;padding:8px 14px}
+h1{font-size:20px;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.grid .wide{grid-column:1/-1}
+label.f{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
+input,select{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px}
+button{font:inherit;border:1px solid var(--bd);background:transparent;color:var(--tx);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.main{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
 button.del{color:var(--dg)}
-.empty{color:var(--mut);padding:8px 0}
-.timer{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:16px}
-.timer .row{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.timer .row:last-child{margin-bottom:0}
-.timer label{min-width:130px}
-.timer input[type=range]{flex:1;accent-color:var(--ac)}
-.timer .hint{margin:0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#tags{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.item{max-width:100%;overflow-x:auto}
+.item .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:14px}
+.item.off .tag{opacity:.45}
+.mut{color:var(--mut)}
+.tag{background:#fff;color:#000;box-sizing:border-box;padding:calc(2mm*var(--s));display:flex;flex-direction:column;overflow:hidden;border:1px solid #bbb;font-family:Arial,Helvetica,sans-serif}
+.tag .nm{font-weight:700;font-size:calc(4.2mm*var(--s));line-height:1.15;max-height:34%;overflow:hidden}
+.tag .pr{font-weight:800;font-size:calc(9mm*var(--s));line-height:1.1;margin:calc(1mm*var(--s)) 0}
+.tag .nu{font-size:calc(2.8mm*var(--s));line-height:1.2}
+.tag .bc{flex:1;min-height:0;margin-top:calc(1mm*var(--s))}
+.tag .bc svg{width:100%;height:100%;display:block}
+@media print{
+  body{background:#fff;padding:0}
+  .ui,.item .bar{display:none!important}
+  #tags{gap:3mm}
+  .item{overflow:visible;break-inside:avoid}
+  .item.off{display:none}
+  .tag{border:.2mm dashed #888}
+  @page{margin:8mm}
+}
 </style>
 </head>
 <body>
-<h1>Аудио-реклама</h1>
-<div class="now"><span id="status">Ничего не играет</span><button id="stop" hidden>Стоп</button></div>
+<div class="top ui"><h1>Ценники</h1><button id="print">Печать</button></div>
 
-<div class="timer">
-  <div class="row"><label>Интервал от <b id="minV">4</b> мин</label><input type="range" id="minR" min="1" max="30" step="1" value="4"></div>
-  <div class="row"><label>до <b id="maxV">8</b> мин</label><input type="range" id="maxR" min="1" max="30" step="1" value="8"></div>
-  <div class="row"><label>Громкость <b id="volV">100</b>%</label><input type="range" id="volR" min="100" max="400" step="10" value="100"></div>
-  <div class="row"><button class="main" id="go">Старт</button><span class="hint" id="next">Каждый раз пауза выбирается случайно между «от» и «до»</span></div>
+<div class="card ui">
+  <div class="grid">
+    <label class="f wide">Название<input id="name" placeholder="Например: Протеиновый батончик Chikalab"></label>
+    <label class="f">Цена, ₸<input id="price" inputmode="decimal"></label>
+    <label class="f">Штрих-код<input id="code" inputmode="numeric"></label>
+    <label class="f">Белки, г<input id="bp" inputmode="decimal"></label>
+    <label class="f">Жиры, г<input id="fp" inputmode="decimal"></label>
+    <label class="f">Углеводы, г<input id="cp" inputmode="decimal"></label>
+    <label class="f">Калории, ккал<input id="kcal" inputmode="decimal"></label>
+    <label class="f">БЖУ на<input id="serv" value="100 г"></label>
+    <label class="f">Размер<select id="size"></select></label>
+    <label class="f cust">Ширина, мм<input id="cw" inputmode="decimal" value="70"></label>
+    <label class="f cust">Высота, мм<input id="ch" inputmode="decimal" value="50"></label>
+  </div>
+  <div class="row"><button class="main" id="save">Сохранить ценник</button><button id="cancel" hidden>Отменить правку</button></div>
 </div>
 
-<div class="cols">
-  <section class="col" data-kind="ads">
-    <h2>Реклама</h2>
-    <p class="hint">Будет играть сама по таймеру (добавим следующим шагом)</p>
-    <div class="drop">Перетащи аудио сюда или нажми, чтобы выбрать</div>
-    <input type="file" accept="audio/*" multiple hidden>
-    <ul></ul>
-  </section>
-  <section class="col" data-kind="trainers">
-    <h2>Тренеры</h2>
-    <p class="hint">«Тренер …, подойдите на ресепшен». Включает админ вручную</p>
-    <div class="drop">Перетащи аудио сюда или нажми, чтобы выбрать</div>
-    <input type="file" accept="audio/*" multiple hidden>
-    <ul></ul>
-  </section>
-</div>
+<div id="tags"></div>
 
 <script>
-// ---- Дополнительные графы: ручной запуск + необязательный автоповтор ----
-var EXTRA = [['club', 'Клубные'], ['1fit', '1Fit'], ['push30', 'Push30'], ['timeup', 'Time Up'], ['close_week', 'Будние дни', 'close'], ['close_off', 'Выходные и праздники', 'close']];
-(function () {
-  var box = document.createElement('div');
-  box.className = 'cols'; box.style.marginTop = '16px';
-  var cbox = document.createElement('div');
-  cbox.className = 'cols'; cbox.style.marginTop = '8px';
-  var head = document.createElement('h2');
-  head.textContent = 'Зал закрывается'; head.style.margin = '20px 0 0'; head.style.fontSize = '18px';
-  EXTRA.forEach(function (e) {
-    var s = document.createElement('section');
-    s.className = 'col'; s.dataset.kind = e[0];
-    s.innerHTML = '<h2>' + e[1] + '</h2><p class="hint">Включает админ вручную, автоповтор по желанию</p>' +
-      '<div class="auto"><label>Авто: каждые <b class="av">10</b> мин</label>' +
-      '<input type="range" min="1" max="120" step="1" value="10">' +
-      '<div class="arow"><button class="ab">Старт авто</button><span class="hint an"></span></div></div>' +
-      '<div class="drop">Перетащи аудио сюда или нажми, чтобы выбрать</div>' +
-      '<input type="file" accept="audio/*" multiple hidden><ul></ul>';
-    (e[2] === 'close' ? cbox : box).appendChild(s);
-  });
-  document.querySelector('.cols').after(box);
-  box.after(head); head.after(cbox);
-})();
-var items = [];            // {id, kind, name, blob}
-var db = null;
-var audio = new Audio();
-var actx = null, gainNode = null;
-function applyVol() {
-  var v = +document.getElementById('volR').value / 100;
-  if (gainNode) gainNode.gain.value = v;
-}
-function setupAudio() {
-  if (actx) { if (actx.state === 'suspended') actx.resume(); return; }
-  try {
-    actx = new (window.AudioContext || window.webkitAudioContext)();
-    var src = actx.createMediaElementSource(audio);
-    gainNode = actx.createGain();
-    var comp = actx.createDynamicsCompressor();
-    comp.threshold.value = -12; comp.knee.value = 6; comp.ratio.value = 12;
-    comp.attack.value = 0.003; comp.release.value = 0.15;
-    src.connect(gainNode); gainNode.connect(comp); comp.connect(actx.destination);
-    applyVol();
-  } catch (e) { actx = null; }
-}
-try { var vsaved = localStorage.getItem('ad-vol'); if (vsaved) { document.getElementById('volR').value = vsaved; document.getElementById('volV').textContent = vsaved; } } catch (e) {}
-document.getElementById('volR').oninput = function () {
-  document.getElementById('volV').textContent = this.value;
-  try { localStorage.setItem('ad-vol', this.value); } catch (e) {}
-  applyVol();
-};
-var playingId = null;
+var SIZES = [['58×40 мм', 58, 40], ['80×50 мм', 80, 50], ['100×70 мм', 100, 70], ['A7 74×105 мм', 74, 105], ['A6 105×148 мм', 105, 148], ['Свой размер', 0, 0]];
+var tags = [], editId = null;
+var $ = function (id) { return document.getElementById(id); };
 
-function openDb() {
-  return new Promise(function (resolve) {
-    try {
-      var req = indexedDB.open('audio-ads', 1);
-      req.onupgradeneeded = function () {
-        req.result.createObjectStore('files', { keyPath: 'id', autoIncrement: true });
-      };
-      req.onsuccess = function () { resolve(req.result); };
-      req.onerror = function () { resolve(null); };
-    } catch (e) { resolve(null); }
-  });
+try { tags = JSON.parse(localStorage.getItem('price-tags') || '[]'); } catch (e) { tags = []; }
+function persist() { try { localStorage.setItem('price-tags', JSON.stringify(tags)); } catch (e) {} }
+
+SIZES.forEach(function (s, i) { var o = document.createElement('option'); o.value = i; o.textContent = s[0]; $('size').appendChild(o); });
+$('size').value = 1;
+function syncSize() { var c = +$('size').value === SIZES.length - 1; document.querySelectorAll('.cust').forEach(function (e) { e.style.display = c ? '' : 'none'; }); }
+$('size').onchange = syncSize; syncSize();
+
+function num(v) { return parseFloat(String(v).replace(',', '.')); }
+function money(v) { var n = num(v); return isNaN(n) ? '' : n.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ₸'; }
+
+function drawBar(svg, code) {
+  if (!code || !window.JsBarcode) return;
+  var fm = /^\d{12,13}$/.test(code) ? ['EAN13', 'CODE128'] : ['CODE128'];
+  for (var i = 0; i < fm.length; i++) {
+    try { JsBarcode(svg, code, { format: fm[i], displayValue: true, margin: 0, height: 40, width: 2, fontSize: 14, textMargin: 2 }); return; } catch (e) {}
+  }
 }
-function dbAll() {
-  return new Promise(function (resolve) {
-    if (!db) return resolve([]);
-    try {
-      var r = db.transaction('files').objectStore('files').getAll();
-      r.onsuccess = function () { resolve(r.result || []); };
-      r.onerror = function () { resolve([]); };
-    } catch (e) { resolve([]); }
-  });
+
+function tagEl(t) {
+  var s = Math.sqrt(t.w * t.h) / 60;
+  var d = document.createElement('div');
+  d.className = 'tag';
+  d.style.cssText = 'width:' + t.w + 'mm;height:' + t.h + 'mm;--s:' + s;
+  d.innerHTML = '<div class="nm"></div><div class="pr"></div><div class="nu"></div><div class="bc"><svg></svg></div>';
+  d.querySelector('.nm').textContent = t.name || '';
+  d.querySelector('.pr').textContent = money(t.price);
+  var parts = [];
+  if (t.p) parts.push('Б ' + t.p); if (t.f) parts.push('Ж ' + t.f); if (t.c) parts.push('У ' + t.c);
+  var line = parts.join(' · ');
+  if (t.kcal) line += (line ? '  |  ' : '') + t.kcal + ' ккал';
+  if (line && t.serv) line += ' на ' + t.serv;
+  d.querySelector('.nu').textContent = line;
+  drawBar(d.querySelector('svg'), t.code);
+  return d;
 }
-function dbAdd(rec) {
-  return new Promise(function (resolve) {
-    if (!db) { rec.id = Date.now() + Math.random(); return resolve(rec); }
-    try {
-      var r = db.transaction('files', 'readwrite').objectStore('files').add(rec);
-      r.onsuccess = function () { rec.id = r.result; resolve(rec); };
-      r.onerror = function () { rec.id = Date.now() + Math.random(); resolve(rec); };
-    } catch (e) { rec.id = Date.now() + Math.random(); resolve(rec); }
-  });
-}
-function dbPut(rec) {
-  try { if (db) db.transaction('files', 'readwrite').objectStore('files').put(rec); } catch (e) {}
-}
-function dbDel(id) {
-  try { if (db) db.transaction('files', 'readwrite').objectStore('files').delete(id); } catch (e) {}
-}
+
+function btn(text, cls, fn) { var b = document.createElement('button'); b.textContent = text; if (cls) b.className = cls; b.onclick = fn; return b; }
 
 function render() {
-  document.querySelectorAll('.col').forEach(function (col) {
-    var kind = col.dataset.kind, ul = col.querySelector('ul');
-    ul.innerHTML = '';
-    var list = items.filter(function (i) { return i.kind === kind; });
-    if (!list.length) { ul.innerHTML = '<li class="empty">Пока пусто</li>'; return; }
-    list.forEach(function (it) {
-      var li = document.createElement('li');
-      if (it.id === playingId) li.className = 'on';
-      var nm = document.createElement('input');
-      nm.className = 'nm'; nm.value = it.name; nm.placeholder = 'Подпись (кто говорит)';
-      nm.title = 'Нажми и напиши свою подпись';
-      if (it.remote) { nm.readOnly = true; nm.title = 'Название файла на GitHub. Чтобы изменить, переименуй файл в репозитории'; }
-      nm.onchange = function () { it.name = nm.value.trim() || it.name; nm.value = it.name; dbPut(it); };
-      nm.onkeydown = function (e) { if (e.key === 'Enter') nm.blur(); };
-      var pl = document.createElement('button');
-      pl.textContent = kind !== 'ads' ? 'Включить' : '▶';
-      if (kind !== 'ads') pl.className = 'main';
-      pl.onclick = function () { play(it); };
-      var dl = document.createElement('button');
-      dl.className = 'del'; dl.textContent = '✕'; dl.title = 'Удалить';
-      dl.onclick = function () {
-        if (!confirm('Удалить «' + it.name + '»?')) return;
-        if (playingId === it.id) stop();
-        items = items.filter(function (x) { return x.id !== it.id; });
-        dbDel(it.id); render();
-      };
-      if (it.remote) li.append(nm, pl); else li.append(nm, pl, dl);
-      ul.appendChild(li);
-    });
+  var box = $('tags'); box.innerHTML = '';
+  if (!tags.length) { box.innerHTML = '<p class="mut ui">Пока нет ценников. Заполни форму и нажми «Сохранить».</p>'; return; }
+  tags.forEach(function (t) {
+    var it = document.createElement('div');
+    it.className = 'item' + (t.on === false ? ' off' : '');
+    var bar = document.createElement('div'); bar.className = 'bar';
+    var lb = document.createElement('label'), cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.checked = t.on !== false;
+    cb.onchange = function () { t.on = cb.checked; persist(); it.classList.toggle('off', !cb.checked); };
+    lb.append(cb, ' Печатать');
+    bar.append(lb, btn('Править', '', function () { edit(t); }), btn('Удалить', 'del', function () {
+      if (!confirm('Удалить ценник «' + (t.name || 'без названия') + '»?')) return;
+      tags = tags.filter(function (x) { return x.id !== t.id; });
+      if (editId === t.id) resetForm();
+      persist(); render();
+    }));
+    it.append(tagEl(t), bar);
+    box.appendChild(it);
   });
 }
 
-function play(it) {
-  stop();
-  setupAudio();
-  audio.src = it.url ? it.url : URL.createObjectURL(it.blob);
-  audio.play().catch(function () {});
-  playingId = it.id;
-  document.getElementById('status').textContent = 'Играет: ' + it.name;
-  document.getElementById('stop').hidden = false;
-  render();
-}
-function stop() {
-  audio.pause();
-  playingId = null;
-  document.getElementById('status').textContent = 'Ничего не играет';
-  document.getElementById('stop').hidden = true;
-  render();
-}
-audio.onended = stop;
-document.getElementById('stop').onclick = stop;
-
-async function addFiles(kind, files) {
-  for (var f of files) {
-    if (!f.type.startsWith('audio/')) continue;
-    var rec = await dbAdd({ kind: kind, name: f.name.replace(/\.[^.]+$/, ''), blob: f });
-    items.push(rec);
-  }
-  render();
+function resetForm() {
+  editId = null;
+  ['name', 'price', 'code', 'bp', 'fp', 'cp', 'kcal'].forEach(function (k) { $(k).value = ''; });
+  $('serv').value = '100 г'; $('size').value = 1; syncSize();
+  $('save').textContent = 'Сохранить ценник'; $('cancel').hidden = true;
 }
 
-document.querySelectorAll('.col').forEach(function (col) {
-  var kind = col.dataset.kind, drop = col.querySelector('.drop'), inp = col.querySelector('input');
-  drop.onclick = function () { inp.click(); };
-  inp.onchange = function () { addFiles(kind, inp.files); inp.value = ''; };
-  drop.ondragover = function (e) { e.preventDefault(); drop.classList.add('over'); };
-  drop.ondragleave = function () { drop.classList.remove('over'); };
-  drop.ondrop = function (e) { e.preventDefault(); drop.classList.remove('over'); addFiles(kind, e.dataTransfer.files); };
-});
-
-// ---- Таймер рекламы ----
-var minR = document.getElementById('minR'), maxR = document.getElementById('maxR');
-var minV = document.getElementById('minV'), maxV = document.getElementById('maxV');
-var goBtn = document.getElementById('go'), nextEl = document.getElementById('next');
-var tmr = { on: false, at: 0, last: null };
-var HINT = 'Каждый раз пауза выбирается случайно между «от» и «до»';
-
-try {
-  var saved = JSON.parse(localStorage.getItem('ad-range') || 'null');
-  if (saved) { minR.value = saved[0]; maxR.value = saved[1]; }
-} catch (e) {}
-
-function syncRange(changed) {
-  var a = +minR.value, b = +maxR.value;
-  if (a > b) { if (changed === 'min') maxR.value = a; else minR.value = b; }
-  minV.textContent = minR.value; maxV.textContent = maxR.value;
-  try { localStorage.setItem('ad-range', JSON.stringify([+minR.value, +maxR.value])); } catch (e) {}
+function edit(t) {
+  editId = t.id;
+  $('name').value = t.name || ''; $('price').value = t.price || ''; $('code').value = t.code || '';
+  $('bp').value = t.p || ''; $('fp').value = t.f || ''; $('cp').value = t.c || ''; $('kcal').value = t.kcal || '';
+  $('serv').value = t.serv || '';
+  $('size').value = t.sizeIdx; $('cw').value = t.w; $('ch').value = t.h; syncSize();
+  $('save').textContent = 'Обновить ценник'; $('cancel').hidden = false;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-minR.oninput = function () { syncRange('min'); };
-maxR.oninput = function () { syncRange('max'); };
-syncRange();
 
-function rnd() { var a = +minR.value, b = +maxR.value; return (a + Math.random() * (b - a)) * 60000; }
-function fmt(ms) { var s = Math.ceil(ms / 1000), m = Math.floor(s / 60); s = s % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
-
-function fire() {
-  if (playingId !== null) { tmr.at = Date.now() + 10000; return; }
-  var ads = items.filter(function (i) { return i.kind === 'ads'; });
-  if (!ads.length) { tmr.at = Date.now() + rnd(); return; }
-  var pool = ads.length > 1 ? ads.filter(function (x) { return x.id !== tmr.last; }) : ads;
-  var it = pool[Math.floor(Math.random() * pool.length)];
-  tmr.last = it.id;
-  play(it);
-  tmr.at = Date.now() + rnd();
-}
-setInterval(function () {
-  if (!tmr.on) return;
-  var left = tmr.at - Date.now();
-  if (left <= 0) { fire(); return; }
-  nextEl.textContent = 'Следующая реклама через ' + fmt(left);
-}, 1000);
-
-goBtn.onclick = function () {
-  tmr.on = !tmr.on;
-  if (tmr.on) {
-    tmr.at = Date.now() + rnd();
-    goBtn.textContent = 'Остановить';
-    nextEl.textContent = 'Следующая реклама через ' + fmt(tmr.at - Date.now());
-  } else {
-    goBtn.textContent = 'Старт';
-    nextEl.textContent = HINT;
-  }
+$('save').onclick = function () {
+  var i = +$('size').value, custom = i === SIZES.length - 1;
+  var w = custom ? num($('cw').value) : SIZES[i][1], h = custom ? num($('ch').value) : SIZES[i][2];
+  if (!$('name').value.trim()) { alert('Впиши название'); return; }
+  if (!(w >= 20 && h >= 20)) { alert('Размер должен быть не меньше 20 мм'); return; }
+  var t = { id: editId || Date.now(), name: $('name').value.trim(), price: $('price').value.trim(), code: $('code').value.trim(),
+    p: $('bp').value.trim(), f: $('fp').value.trim(), c: $('cp').value.trim(), kcal: $('kcal').value.trim(), serv: $('serv').value.trim(),
+    sizeIdx: i, w: w, h: h, on: true };
+  if (editId) { var k = tags.findIndex(function (x) { return x.id === editId; }); t.on = tags[k].on; tags[k] = t; }
+  else tags.unshift(t);
+  persist(); resetForm(); render();
 };
-
-// ---- Автоповтор для дополнительных граф ----
-var autos = {};
-document.querySelectorAll('.col .auto').forEach(function (box) {
-  var kind = box.closest('.col').dataset.kind;
-  var r = box.querySelector('input'), v = box.querySelector('.av'), b = box.querySelector('.ab'), n = box.querySelector('.an');
-  var st = autos[kind] = { on: false, at: 0, last: null, n: n };
-  try { var sv = localStorage.getItem('auto-' + kind); if (sv) r.value = sv; } catch (e) {}
-  v.textContent = r.value;
-  r.oninput = function () { v.textContent = r.value; try { localStorage.setItem('auto-' + kind, r.value); } catch (e) {} };
-  st.period = function () { return +r.value * 60000; };
-  b.onclick = function () {
-    st.on = !st.on;
-    if (st.on) { st.at = Date.now() + st.period(); b.textContent = 'Стоп авто'; }
-    else { b.textContent = 'Старт авто'; n.textContent = ''; }
-  };
-});
-setInterval(function () {
-  Object.keys(autos).forEach(function (kind) {
-    var st = autos[kind];
-    if (!st.on) return;
-    var left = st.at - Date.now();
-    if (left > 0) { st.n.textContent = 'Через ' + fmt(left); return; }
-    if (playingId !== null) { st.at = Date.now() + 10000; return; }
-    var list = items.filter(function (i) { return i.kind === kind; });
-    if (!list.length) { st.at = Date.now() + st.period(); return; }
-    var pool = list.length > 1 ? list.filter(function (x) { return x.id !== st.last; }) : list;
-    var it = pool[Math.floor(Math.random() * pool.length)];
-    st.last = it.id; play(it); st.at = Date.now() + st.period();
-  });
-}, 1000);
-
-// ---- Аудио из репозитория GitHub (папки audio/ads, audio/trainers, audio/club, audio/1fit, audio/push30, audio/timeup) ----
-async function loadRemote() {
-  var h = location.hostname;
-  if (!/\.github\.io$/.test(h)) return;
-  var seg = location.pathname.split('/')[1] || '';
-  var owner = h.split('.')[0], repo = seg || (owner + '.github.io');
-  var base = location.origin + (seg ? '/' + seg : '');
-  var kinds = ['ads', 'trainers', 'club', '1fit', 'push30', 'timeup', 'close_week', 'close_off'];
-  for (var k = 0; k < kinds.length; k++) {
-    var kind = kinds[k], list = null, ck = 'remote-' + kind;
-    try {
-      var res = await fetch('https://api.github.com/repos/' + owner + '/' + repo + '/contents/audio/' + kind);
-      if (res.ok) {
-        list = (await res.json()).map(function (f) { return f.name; });
-        try { localStorage.setItem(ck, JSON.stringify(list)); } catch (e) {}
-      }
-    } catch (e) {}
-    if (!list) { try { list = JSON.parse(localStorage.getItem(ck) || 'null'); } catch (e) {} }
-    (list || []).filter(function (n) { return /\.(mp3|wav|ogg|m4a|aac)$/i.test(n); }).forEach(function (n) {
-      items.push({ id: 'r:' + kind + ':' + n, kind: kind, name: n.replace(/\.[^.]+$/, ''), url: base + '/audio/' + kind + '/' + encodeURIComponent(n), remote: true });
-    });
-  }
-}
-
-openDb().then(function (d) { db = d; return dbAll(); }).then(function (all) { items = all; render(); return loadRemote(); }).then(function () { render(); });
+$('cancel').onclick = resetForm;
+$('print').onclick = function () { window.print(); };
+render();
 </script>
 </body>
 </html>

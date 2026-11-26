@@ -43,9 +43,28 @@ li input.nm:hover{border-color:var(--bd)}
 #tagList .item{max-width:100%;overflow-x:auto}
 #tagList .item .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;font-size:14px}
 #tagList .item.off .tag{opacity:.45}
-.tag{background:#fff;color:#000;box-sizing:border-box;padding:calc(2mm*var(--s));display:flex;flex-direction:column;overflow:hidden;border:1px solid #bbb;font-family:Arial,Helvetica,sans-serif}
-.tag .nm{font-weight:700;font-size:calc(4.2mm*var(--s));line-height:1.15;max-height:34%;overflow:hidden}
-.tag .pr{font-weight:800;font-size:calc(9mm*var(--s));line-height:1.1;margin:calc(1mm*var(--s)) 0}
+.tag{background:#fff;color:#111;box-sizing:border-box;padding:calc(2mm*var(--s));display:flex;flex-direction:column;overflow:hidden;border:1px solid #ccc;border-radius:calc(2.5mm*var(--s));font-family:Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tag .hd{background:var(--a);color:#fff;margin:calc(-2mm*var(--s)) calc(-2mm*var(--s)) 0;padding:calc(1.6mm*var(--s)) calc(2mm*var(--s))}
+.tag .nm{font-weight:700;font-size:calc(4mm*var(--s));line-height:1.15;max-height:calc(9.5mm*var(--s));overflow:hidden}
+.tag .pm{display:flex;justify-content:space-between;align-items:flex-end;margin-top:calc(1mm*var(--s))}
+.tag .pr{font-weight:800;font-size:calc(9mm*var(--s));line-height:1.1;color:var(--a)}
+.tag .sv{font-size:calc(2.6mm*var(--s));color:#666;padding-bottom:calc(1mm*var(--s))}
+.tag .mac{display:flex;gap:calc(1mm*var(--s));margin-top:calc(.8mm*var(--s))}
+.tag .ch{flex:1;text-align:center;border-radius:calc(1.2mm*var(--s));background:color-mix(in srgb,var(--a) 13%,#fff);padding:calc(.6mm*var(--s)) 0;line-height:1.1}
+.tag .ch b{display:block;font-size:calc(3.6mm*var(--s))}
+.tag .ch i{display:block;font-style:normal;font-size:calc(2.6mm*var(--s));color:#555}
+.tag .ch.k{background:var(--a);color:#fff}
+.tag .ch.k i{color:#fff}
+.tag .mac{flex-direction:column;gap:calc(.6mm*var(--s))}
+.tag .rw{display:flex;gap:calc(1mm*var(--s))}
+.tag .cap{flex:1.5;display:flex;align-items:center;justify-content:center;text-align:center;font-size:calc(2.6mm*var(--s));font-weight:700;color:var(--a);line-height:1.1}
+.tag .ch{padding:calc(.4mm*var(--s)) 0}
+.tag .ch b{font-size:calc(3.2mm*var(--s))}
+.tag .ch i{font-size:calc(2.3mm*var(--s))}
+.tag.two .pr{font-size:calc(7.6mm*var(--s))}
+.tag .nm{font-size:calc(5mm*var(--s));max-height:calc(12.5mm*var(--s))}
+.tag .pm{justify-content:flex-start;align-items:baseline;gap:calc(2.5mm*var(--s))}
+.tag .old{font-size:calc(4.2mm*var(--s));font-weight:700;color:#777;text-decoration:line-through;text-decoration-color:#dc2626;text-decoration-thickness:.35mm}
 .tag .nu{font-size:calc(2.8mm*var(--s));line-height:1.2}
 .tag .bc{flex:1;min-height:0;margin-top:calc(1mm*var(--s))}
 .tag .bc svg{width:100%;height:100%;display:block}
@@ -110,15 +129,24 @@ button.del{color:var(--dg)}
   <div class="grid">
     <label class="f wide">Название<input id="t_name" placeholder="Например: Протеиновый батончик Chikalab"></label>
     <label class="f">Цена, ₸<input id="t_price" inputmode="decimal"></label>
+    <label class="f">Старая цена, ₸ (акция)<input id="t_old" inputmode="decimal"></label>
     <label class="f">Штрих-код<input id="t_code" inputmode="numeric"></label>
-    <label class="f">Белки, г<input id="t_bp" inputmode="decimal"></label>
-    <label class="f">Жиры, г<input id="t_fp" inputmode="decimal"></label>
-    <label class="f">Углеводы, г<input id="t_cp" inputmode="decimal"></label>
-    <label class="f">Калории, ккал<input id="t_kcal" inputmode="decimal"></label>
-    <label class="f">БЖУ на<input id="t_serv" value="100 г"></label>
+    <label class="f">Это<select id="t_unit"><option value="г">Еда (граммы)</option><option value="мл">Напиток (мл)</option></select></label>
+    <label class="f">Цвет<select id="t_theme"></select></label>
     <label class="f">Размер<select id="t_size"></select></label>
     <label class="f cust">Ширина, мм<input id="t_cw" inputmode="decimal" value="70"></label>
     <label class="f cust">Высота, мм<input id="t_ch" inputmode="decimal" value="50"></label>
+    <div class="wide hint">БЖУ на 100 <span class="u">г</span></div>
+    <label class="f">Белки<input id="t_a_p" inputmode="decimal"></label>
+    <label class="f">Жиры<input id="t_a_f" inputmode="decimal"></label>
+    <label class="f">Углеводы<input id="t_a_c" inputmode="decimal"></label>
+    <label class="f">Калории, ккал<input id="t_a_k" inputmode="decimal"></label>
+    <div class="wide hint">БЖУ на порцию (если на упаковке указано, иначе оставь пустым)</div>
+    <label class="f">Порция, <span class="u">г</span><input id="t_q" inputmode="decimal" placeholder="Например: 60"></label>
+    <label class="f">Белки<input id="t_b_p" inputmode="decimal"></label>
+    <label class="f">Жиры<input id="t_b_f" inputmode="decimal"></label>
+    <label class="f">Углеводы<input id="t_b_c" inputmode="decimal"></label>
+    <label class="f">Калории, ккал<input id="t_b_k" inputmode="decimal"></label>
   </div>
   <div class="rowb"><button class="main" id="t_save">Сохранить ценник</button><button id="t_cancel" hidden>Отменить правку</button></div>
 </div>
@@ -415,15 +443,32 @@ openDb().then(function (d) { db = d; return dbAll(); }).then(function (all) { it
 
   var SIZES = [['58×40 мм', 58, 40], ['80×50 мм', 80, 50], ['100×70 мм', 100, 70], ['A7 74×105 мм', 74, 105], ['A6 105×148 мм', 105, 148], ['Свой размер', 0, 0]];
   var tags = [], editId = null;
+  var ACC = ['#16a34a', '#ea580c', '#2563eb', '#7c3aed', '#dc2626', '#111827'];
+  var ACCN = ['Зелёный', 'Оранжевый', 'Синий', 'Фиолетовый', 'Красный', 'Чёрный'];
+  var KEYS = ['p', 'f', 'c', 'k'];
   var $ = function (id) { return document.getElementById(id); };
   try { tags = JSON.parse(localStorage.getItem('price-tags') || '[]'); } catch (e) { tags = []; }
+  tags.forEach(function (t) {
+    if (t.a || t.b) return;
+    var old = { p: t.p || '', f: t.f || '', c: t.c || '', k: t.kcal || '' };
+    var has = old.p || old.f || old.c || old.k;
+    var m = String(t.serv || '').match(/[\d.,]+/), q = m ? parseFloat(m[0].replace(',', '.')) : 100;
+    t.unit = /мл|ml/i.test(t.serv || '') ? 'мл' : 'г';
+    t.a = { p: '', f: '', c: '', k: '' }; t.b = { p: '', f: '', c: '', k: '' }; t.q = '';
+    if (has) { if (q === 100) t.a = old; else { t.b = old; t.q = String(q); } }
+  });
   function persist() { try { localStorage.setItem('price-tags', JSON.stringify(tags)); } catch (e) {} }
 
   SIZES.forEach(function (s, i) { var o = document.createElement('option'); o.value = i; o.textContent = s[0]; $('t_size').appendChild(o); });
   $('t_size').value = 1;
+  ACCN.forEach(function (n, k) { var o = document.createElement('option'); o.value = k; o.textContent = n; $('t_theme').appendChild(o); });
   function syncSize() { var c = +$('t_size').value === SIZES.length - 1; document.querySelectorAll('#viewTags .cust').forEach(function (e) { e.style.display = c ? '' : 'none'; }); }
-  $('t_size').onchange = syncSize; syncSize();
+  function syncUnit() { var u = $('t_unit').value; document.querySelectorAll('#viewTags .u').forEach(function (e) { e.textContent = u; }); }
+  $('t_size').onchange = syncSize; $('t_unit').onchange = syncUnit; syncSize();
 
+  function readSet(pre) { var o = {}; KEYS.forEach(function (k) { o[k] = $(pre + k).value.trim(); }); return o; }
+  function writeSet(pre, o) { KEYS.forEach(function (k) { $(pre + k).value = (o && o[k]) || ''; }); }
+  function has(o) { return !!(o && (o.p || o.f || o.c || o.k)); }
   function num(v) { return parseFloat(String(v).replace(',', '.')); }
   function money(v) { var n = num(v); return isNaN(n) ? '' : n.toLocaleString('ru-RU', { maximumFractionDigits: 2 }) + ' ₸'; }
 
@@ -435,22 +480,35 @@ openDb().then(function (d) { db = d; return dbAll(); }).then(function (all) { it
     }
   }
 
+  function rowEl(cap, o) {
+    var r = document.createElement('div'); r.className = 'rw';
+    var c = document.createElement('div'); c.className = 'cap'; c.textContent = cap; r.appendChild(c);
+    [['Б', o.p], ['Ж', o.f], ['У', o.c], ['ккал', o.k, 1]].forEach(function (x) {
+      var e = document.createElement('div'); e.className = 'ch' + (x[2] ? ' k' : '');
+      e.innerHTML = '<b></b><i></i>'; e.firstChild.textContent = x[1] || '–'; e.lastChild.textContent = x[0];
+      r.appendChild(e);
+    });
+    return r;
+  }
+
   function tagEl(t) {
-    var s = Math.sqrt(t.w * t.h) / 60;
+    var s = Math.sqrt(t.w * t.h) / 60, u = t.unit || 'г';
     var d = document.createElement('div');
     d.className = 'tag';
-    d.style.cssText = 'width:' + t.w + 'mm;height:' + t.h + 'mm;--s:' + s;
-    d.innerHTML = '<div class="nm"></div><div class="pr"></div><div class="nu"></div><div class="bc"><svg></svg></div>';
+    d.style.cssText = 'width:' + t.w + 'mm;height:' + t.h + 'mm;--s:' + s + ';--a:' + (ACC[t.theme] || ACC[0]);
+    d.innerHTML = '<div class="hd"><div class="nm"></div></div><div class="pm"><div class="pr"></div><div class="old"></div></div><div class="mac"></div><div class="bc"><svg></svg></div>';
     d.querySelector('.nm').textContent = t.name || '';
     d.querySelector('.pr').textContent = money(t.price);
-    var parts = [];
-    if (t.p) parts.push('Б ' + t.p);
-    if (t.f) parts.push('Ж ' + t.f);
-    if (t.c) parts.push('У ' + t.c);
-    var line = parts.join(' · ');
-    if (t.kcal) line += (line ? '  |  ' : '') + t.kcal + ' ккал';
-    if (line && t.serv) line += ' на ' + t.serv;
-    d.querySelector('.nu').textContent = line;
+    var oldp = d.querySelector('.old'), om = money(t.old);
+    if (om) oldp.textContent = om; else oldp.remove();
+    var mac = d.querySelector('.mac'), rows = 0;
+    if (has(t.a)) { mac.appendChild(rowEl('100 ' + u, t.a)); rows++; }
+    if (has(t.b)) { mac.appendChild(rowEl(t.q ? t.q + ' ' + u : 'порция', t.b)); rows++; }
+    if (!rows) mac.remove();
+    if (rows === 2) d.classList.add('two');
+    var nl = (t.name || '').length, fs = nl <= 20 ? 5.4 : nl <= 32 ? 4.6 : 3.9;
+    if (rows === 2) fs -= 0.4;
+    d.querySelector('.nm').style.fontSize = 'calc(' + fs + 'mm*var(--s))';
     drawBar(d.querySelector('svg'), t.code);
     return d;
   }
@@ -481,17 +539,19 @@ openDb().then(function (d) { db = d; return dbAll(); }).then(function (all) { it
 
   function resetForm() {
     editId = null;
-    ['name', 'price', 'code', 'bp', 'fp', 'cp', 'kcal'].forEach(function (k) { $('t_' + k).value = ''; });
-    $('t_serv').value = '100 г'; $('t_size').value = 1; syncSize();
+    ['name', 'price', 'old', 'code', 'q'].forEach(function (k) { $('t_' + k).value = ''; });
+    writeSet('t_a_', null); writeSet('t_b_', null);
+    $('t_unit').value = 'г'; $('t_size').value = 1; $('t_theme').value = 0; syncSize(); syncUnit();
     $('t_save').textContent = 'Сохранить ценник'; $('t_cancel').hidden = true;
   }
 
   function edit(t) {
     editId = t.id;
-    $('t_name').value = t.name || ''; $('t_price').value = t.price || ''; $('t_code').value = t.code || '';
-    $('t_bp').value = t.p || ''; $('t_fp').value = t.f || ''; $('t_cp').value = t.c || ''; $('t_kcal').value = t.kcal || '';
-    $('t_serv').value = t.serv || '';
-    $('t_size').value = t.sizeIdx; $('t_cw').value = t.w; $('t_ch').value = t.h; syncSize();
+    $('t_name').value = t.name || ''; $('t_price').value = t.price || ''; $('t_old').value = t.old || ''; $('t_code').value = t.code || '';
+    $('t_unit').value = t.unit || 'г'; $('t_q').value = t.q || '';
+    writeSet('t_a_', t.a); writeSet('t_b_', t.b);
+    $('t_size').value = t.sizeIdx; $('t_theme').value = t.theme || 0; $('t_cw').value = t.w; $('t_ch').value = t.h;
+    syncSize(); syncUnit();
     $('t_save').textContent = 'Обновить ценник'; $('t_cancel').hidden = false;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -501,9 +561,9 @@ openDb().then(function (d) { db = d; return dbAll(); }).then(function (all) { it
     var w = custom ? num($('t_cw').value) : SIZES[i][1], h = custom ? num($('t_ch').value) : SIZES[i][2];
     if (!$('t_name').value.trim()) { alert('Впиши название'); return; }
     if (!(w >= 20 && h >= 20)) { alert('Размер должен быть не меньше 20 мм'); return; }
-    var t = { id: editId || Date.now(), name: $('t_name').value.trim(), price: $('t_price').value.trim(), code: $('t_code').value.trim(),
-      p: $('t_bp').value.trim(), f: $('t_fp').value.trim(), c: $('t_cp').value.trim(), kcal: $('t_kcal').value.trim(), serv: $('t_serv').value.trim(),
-      sizeIdx: i, w: w, h: h, on: true };
+    var t = { id: editId || Date.now(), name: $('t_name').value.trim(), price: $('t_price').value.trim(), old: $('t_old').value.trim(), code: $('t_code').value.trim(),
+      unit: $('t_unit').value, a: readSet('t_a_'), q: $('t_q').value.trim(), b: readSet('t_b_'),
+      sizeIdx: i, w: w, h: h, theme: +$('t_theme').value, on: true };
     if (editId) { var k = tags.findIndex(function (x) { return x.id === editId; }); t.on = tags[k].on; tags[k] = t; }
     else tags.unshift(t);
     persist(); resetForm(); renderTags();
